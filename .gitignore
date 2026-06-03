@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+organizer.log
+reports/
+output/
+test_sandbox/

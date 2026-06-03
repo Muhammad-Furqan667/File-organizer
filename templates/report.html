@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>File Organizer Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 1100px;
+            margin: 40px auto;
+            color: #222;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        .meta {
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .summary {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: #f0f4ff;
+            border-radius: 8px;
+            padding: 16px 24px;
+            min-width: 120px;
+        }
+
+        .card .count {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .card .label {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 9px 14px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover td {
+            background: #f9fafb;
+        }
+
+        .status-moved {
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .status-dry {
+            color: #d97706;
+            font-weight: 600;
+        }
+
+        .status-error {
+            color: #dc2626;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>📁 File Organizer Report</h1>
+    <p class="meta">Generated: {{ generated_at }} &nbsp;|&nbsp; Total files processed: <strong>{{ total_files
+            }}</strong></p>
+
+    <h2>Summary by Category</h2>
+    <div class="summary">
+        {% for category, count in summary.items() %}
+        <div class="card">
+            <div class="count">{{ count }}</div>
+            <div class="label">{{ category }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>File Details</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>File Name</th>
+                <th>Category</th>
+                <th>Size</th>
+                <th>Modified</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for file in files %}
+            <tr>
+                <td>{{ file.name }}</td>
+                <td>{{ file.category }}</td>
+                <td>{{ (file.size_bytes / 1024) | round(1) }} KB</td>
+                <td>{{ file.modified_at[:10] }}</td>
+                <td class="
+          {% if file.status == 'moved' %}status-moved
+          {% elif file.status == 'dry_run' %}status-dry
+          {% else %}status-error{% endif %}
+        ">{{ file.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+
+</html>
